@@ -275,3 +275,80 @@ hr {
 p {
   text-align: center;
 }
+
+.candidatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+.candidato {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s ease;
+  text-align: center;
+  min-width: 0;
+}
+
+.candidato:hover {
+  border-color: #1976d2;
+}
+
+.candidato input {
+  position: absolute;
+  opacity: 0;
+}
+
+.candidato.seleccionado {
+  border-color: #1976d2;
+  background: #e3f2fd;
+}
+
+.candidato-imagen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.candidato-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.candidato-info strong {
+  font-size: clamp(12px, 2vw, 15px);
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.candidato-info small {
+  font-size: 12px;
+  color: #757575;
+}
+
+.check-seleccion {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: #1976d2;
+  opacity: 0;
+}
+
+.candidato.seleccionado .check-seleccion {
+  opacity: 1;
+}
+
+.check-seleccion i {
+  font-size: 22px;
+}

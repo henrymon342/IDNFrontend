@@ -7,7 +7,7 @@
         <mat-icon class="blue-icon" color="warn">close</mat-icon>
       </button>
     </div>
-  <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" enctype="multipart/form-data">
 
     <!-- Nombre -->
     <mat-form-field appearance="outline">
@@ -36,6 +36,21 @@
       <input matInput formControlName="cargo" />
       <mat-error *ngIf="form.get('cargo')?.hasError('required') && form.get('cargo')?.touched">Este campo es obligatorio</mat-error>
     </mat-form-field>
+
+    <!-- Imagen -->
+    <ngx-dropzone (change)="onSelect($event)" class="just-join-columns">
+      <ngx-dropzone-label>Arrartrar imagen de Candidato aquí</ngx-dropzone-label>
+      <ngx-dropzone-image-preview
+        ngProjectAs="ngx-dropzone-preview"
+        [removable]="true"
+        *ngFor="let f of files"
+        [file]="f"
+        accept="image/jpeg,image/jpg,image/png"
+        (removed)="onRemove(f)"
+      >
+        <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+      </ngx-dropzone-image-preview>
+    </ngx-dropzone>
 
     <!-- Habilitado -->
     <div style="display: flex; justify-content: space-evenly; align-items: center;">

@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, EventEmitter, Inject, inject, Input, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Inject, inject, Input, OnChanges, OnInit, Output } from "@angular/core";
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import { MatIconModule } from "@angular/material/icon";
@@ -28,6 +28,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import { VoletaService } from "../../../../core/services/voleta.service";
 import { ConfirmModel } from "../../../../core/models/confirmModel";
 import { ConfirmDialog } from "../../../../shared/confirmDialog/confirm-dialog";
+import { ImageCandidatoComponent } from "./ImageCandidato/imageCandidato.component";
 
 export interface CandidatoDto {
   id: number;
@@ -57,7 +58,7 @@ const ELEMENT_DATA: CandidatoDto[]= [];
     ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule,
     MatSelectModule, MatRadioModule, MatDatepickerModule, NgxMatTimepickerModule,
     MatTableModule,MatCheckboxModule,
-    MatListModule, MatAutocompleteModule, NgxDropzoneModule, MatTableModule, MatSlideToggleModule],
+    MatListModule, MatAutocompleteModule, NgxDropzoneModule, MatTableModule, MatSlideToggleModule, ImageCandidatoComponent],
   templateUrl: './voleta.component.html',
   styleUrl: './voleta.component.scss'
 })

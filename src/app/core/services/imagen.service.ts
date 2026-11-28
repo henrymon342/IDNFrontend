@@ -70,7 +70,7 @@ export class ImagenService {
   return this.http.delete(`${baseUrl}/image/${id}`);
   }
 
-  getImage(id:number): Observable<any> {
-    return this.http.get(`${baseUrl}/image/getimage/${id}`);
+  getImage(idAsociado:number): Observable<any> {
+    return this.http.get(`${baseUrl}/image/getimage/${idAsociado}`);
   }
 }

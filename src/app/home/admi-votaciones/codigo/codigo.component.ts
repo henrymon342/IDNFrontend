@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, ViewChild } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,13 +21,15 @@ import { ToastService } from '../../../core/services/toast.service';
 import { CodigoService } from '../../../core/services/codigo.service';
 import { ColumnDataCsv } from '../../../core/models/columnDataCsv';
 import { Codigo } from '../../../core/models/codigo';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-crear-grupo',
   standalone: true,
   imports: [CommonModule, RouterOutlet, MatListModule, MatFormFieldModule, MatInputModule,
     MatIconModule, ReactiveFormsModule, ColorPickerModule, MatButtonModule, MatSidenavModule,
-    MatTableModule, MatButtonModule, CodigoFormComponent ],
+    MatTableModule, MatButtonModule, CodigoFormComponent, FormsModule,
+MatSlideToggleModule ],
   templateUrl: './codigo.component.html',
   styleUrl: './codigo.component.scss'
 })
@@ -37,6 +39,7 @@ export class CodigoComponent {
 
   public votanteId: number | undefined;
   public columnCsv: ColumnDataCsv = new ColumnDataCsv();
+  public available: boolean = false;
 
   displayedColumns: string[] = [ 'Nro', 'codigo', 'estado', 'mas'];
   public dataSource = new MatTableDataSource<Codigo>();
@@ -45,6 +48,7 @@ export class CodigoComponent {
   private readonly _bottomSheet = inject(MatBottomSheet);
   private readonly _codigoService = inject(CodigoService);
   private readonly _toastService = inject(ToastService);
+  
 
   constructor(){
     this.getCodigos();
@@ -115,6 +119,14 @@ export class CodigoComponent {
       console.log(res);
       this.dataSource.data = res.data as Codigo[];
     });
+  }
+
+  onAvailableChange(checked: boolean): void {
+    this._codigoService.changeAllCodes(checked).subscribe(res => {
+      console.log(res)
+      this.getCodigos();
+    })
+    console.log('Nuevo estado:', checked);
   }
 
   public downloadData(){

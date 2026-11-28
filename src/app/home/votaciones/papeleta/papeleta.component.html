@@ -54,18 +54,30 @@
     <h3>{{ grupo.cargo }}</h3>
 
     <div class="candidatos">
-      <label class="candidato"
+      <label
+        class="candidato"
         *ngFor="let candidato of grupo.candidatos"
         [ngClass]="{'seleccionado': candidato.selected}">
 
-        <input type="checkbox"
+        <input
+          type="checkbox"
           [checked]="candidato.selected"
-          (change)="toggleSelection(grupo, candidato, $event)" />
+          (change)="toggleSelection(grupo, candidato, $event)"
+        />
 
-        <span>
-          <strong>{{ candidato.nombre }}</strong><br>
+        <div class="candidato-imagen">
+          <image-candidato [id]="candidato.id"></image-candidato>
+        </div>
+
+        <div class="candidato-info">
+          <strong>{{ candidato.nombre }}</strong>
           <small>{{ candidato.congregacion }}</small>
-        </span>
+        </div>
+
+        <div class="check-seleccion">
+          <i class="material-icons">check_circle</i>
+        </div>
+
       </label>
     </div>
 

@@ -14,6 +14,7 @@ import { ExtradataService } from '../../../core/services/extradata.service';
 import { VotacionService } from '../../../core/services/votacion.service';
 import { VotanteService } from '../../../core/services/votante.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { ImageCandidatoComponent } from './ImageCandidato/imageCandidato.component';
 
 
 export interface GrupoVoleta {
@@ -29,7 +30,7 @@ export interface GrupoVoleta {
   selector: 'papeleta',
   standalone: true,
   imports: [CommonModule, RouterOutlet, MatFormFieldModule, FormsModule, ReactiveFormsModule,
-    MatInputModule, MatButtonModule, MatIconModule ],
+    MatInputModule, MatButtonModule, MatIconModule, ImageCandidatoComponent ],
   templateUrl: './papeleta.component.html',
   styleUrl: './papeleta.component.scss'
 })

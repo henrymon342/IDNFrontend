@@ -20,6 +20,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { CandidatoService } from "../../../../core/services/candidato.service";
+import { ImagenService } from "../../../../core/services/imagen.service";
 
 @Component({
   selector: 'candidato-form',
@@ -28,7 +29,8 @@ import { CandidatoService } from "../../../../core/services/candidato.service";
     RouterLink, MatSidenavModule, MatSidenavModule, MatButtonModule,
     ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule,
     MatSelectModule, MatRadioModule, MatDatepickerModule, NgxMatTimepickerModule,
-    MatListModule, MatAutocompleteModule, NgxDropzoneModule, MatTableModule, MatSlideToggleModule],
+    MatListModule, MatAutocompleteModule, NgxDropzoneModule, MatTableModule, MatSlideToggleModule,
+    NgxDropzoneModule],
   templateUrl: './candidatoForm.component.html',
   styleUrl: './candidatoForm.component.scss'
 })
@@ -53,6 +55,9 @@ export class CandidatoFormComponent {
   public title: string;
   public form!: FormGroup;
   readonly _candidatoService = inject(CandidatoService);
+  readonly _imageService = inject(ImagenService);
+  files: File[] = [];
+  file: File;
 
   readonly dialog = inject(MatDialog);
   constructor(
@@ -68,6 +73,25 @@ export class CandidatoFormComponent {
       this.title = "Modificar"
       this.setData();
     }
+  }
+
+  public onSelect(event: any) {
+    this.files.push(...event.addedFiles);
+    if(this.files.length > 1){ // checking if files array has more than one content
+      this.replaceFileImage(); // replace file
+      }
+      this.file = this.files[0];
+
+      var fileSize = this.file.size,
+      mb = 1048576,
+      final = fileSize / mb;
+
+      if( Number(final) > 5  ) {
+        console.log('THIS FILE IS SO WEIGHT');
+        this.files.pop();
+      }
+      console.log('final', Number(final)<5);
+      console.log(this.file);
   }
 
   private setData(){
@@ -88,6 +112,10 @@ export class CandidatoFormComponent {
     })
   }
 
+  private replaceFileImage(){
+    this.files.splice(0,1); // index =0 , remove_count = 1
+  }
+
   async onSubmit() {
     console.log("entro");
     console.log(this.form.value);
@@ -104,6 +132,8 @@ export class CandidatoFormComponent {
         console.log('Formulario enviado:', this.form.value);
         this._candidatoService.create(this.form.value).subscribe(res => {
           console.log(res);
+          const {id} =  res.data; 
+          this.asociarImagenCandidato(id);
           this.cerrar(true);
         });
       }
@@ -115,4 +145,24 @@ export class CandidatoFormComponent {
   cerrar(operacion: boolean) {
     this.bottomSheetRef.dismiss({ resultado: operacion });
   }
+
+  public onRemove(event:any): void {
+    this.files.pop();
+  }
+
+  async asociarImagenCandidato( idCandidato: number ){
+    let formData = new FormData();
+    formData.append("image", this.file, this.file['name']);
+    formData.append("idAsociado", idCandidato.toString() );
+    console.log(this.file['name']);
+    this._imageService.createImage(formData).subscribe({
+      next: (res:any) => {
+        console.log(res);
+      },
+      error: (err) =>{
+        this._toastService.error(err);
+      }
+    });
+  }
+
 }

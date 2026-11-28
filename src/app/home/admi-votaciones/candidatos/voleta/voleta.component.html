@@ -67,6 +67,8 @@
       <span>
         <strong>{{ candidato.nombre }}</strong><br>
         <small>{{ candidato.congregacion }}</small>
+        <small>{{ candidato | json }}</small>
+        <image-candidato [id]="candidato.id"></image-candidato>
       </span>
     </label>
   </div>

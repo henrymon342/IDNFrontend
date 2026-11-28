@@ -43,4 +43,8 @@ export class CodigoService {
     return this.http.put<any>(`${this.baseUrl}/codigo/change-code/${code}`, {available});
   }
 
+  changeAllCodes(available: boolean){
+    return this.http.post<any>(`${this.baseUrl}/codigo/changeallstatus`, {available});
+  }
+
 }

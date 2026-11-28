@@ -11,6 +11,19 @@
           <input matInput (keyup)="applyFilter($event)" #input>
         </mat-form-field>
 
+        <!-- Estado -->
+        <div class="estado-container">
+          <span>Cambiar estados:</span>
+            <mat-slide-toggle
+              [(ngModel)]="available"
+              [ngModelOptions]="{standalone: true}"
+              color="primary"
+              (change)="onAvailableChange($event.checked)"
+            >
+              {{ available ? 'Habilitado' : 'Deshabilitado' }}
+            </mat-slide-toggle>
+        </div>
+
         <button mat-icon-button (click)="downloadData()" title="descargar excel">
           <mat-icon color="primary" class="material-symbols-outlined">
             download
@@ -20,6 +33,12 @@
         <button mat-icon-button (click)="openVotanteForm()">
           <mat-icon class="blue-icon">add</mat-icon>
         </button>
+
+        <!-- <button mat-icon-button (click)="changeStatus()">
+          <mat-icon class="blue-icon">add</mat-icon>
+        </button> -->
+
+    
 
       </header>
 

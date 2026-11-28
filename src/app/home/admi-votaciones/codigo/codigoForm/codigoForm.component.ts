@@ -26,7 +26,7 @@ import { CodigoService } from "../../../../core/services/codigo.service";
   selector: 'votante-form',
   standalone: true,
   imports: [CommonModule, MatFormFieldModule, MatInputModule, MatIconModule,
-    RouterLink, MatSidenavModule, MatSidenavModule, MatButtonModule,
+    RouterLink, MatSidenavModule, MatButtonModule,
     ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule,
     MatSelectModule, MatRadioModule, MatDatepickerModule, NgxMatTimepickerModule,
     MatListModule, MatAutocompleteModule, NgxDropzoneModule, MatTableModule, MatSlideToggleModule],
@@ -80,7 +80,7 @@ export class CodigoFormComponent {
   private createForm(): void{
     this.form = this.fb.group({
       code: ['', [Validators.required]],
-      available: [false, []]
+      available: [true, []]
     })
   }
 
@@ -95,6 +95,9 @@ export class CodigoFormComponent {
         console.log('Formulario enviado:', this.form.value);
         this._codigoService.create(this.form.value).subscribe(res => {
           console.log(res);
+          if(!res.success){
+            this._toastService.error(res.message);
+          }
           this.cerrar(true);
         });
       }
